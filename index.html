@@ -1,0 +1,1017 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>แปลไทย-ฮกเกี้ยน</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+TC:wght@600&display=swap">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#a81c1c">
+<style>
+  :root {
+    --bg: #f7ecda;
+    --surface: #fffaf1;
+    --surface-2: #fbf1de;
+    --ink: #2c1b12;
+    --ink-soft: #5a4534;
+    --muted: #8c7357;
+    --accent: #a81c1c;
+    --accent-strong: #7e1414;
+    --accent-2: #b8862e;
+    --accent-2-soft: #e3c98a;
+    --hairline: #e6d3ad;
+    --shadow: 0 1px 0 rgba(44,27,18,.05), 0 6px 20px -10px rgba(44,27,18,.35);
+    --radius: 14px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a120d;
+      --surface: #241a13;
+      --surface-2: #2c2016;
+      --ink: #f3e7d6;
+      --ink-soft: #d8c4a9;
+      --muted: #b09776;
+      --accent: #e2453b;
+      --accent-strong: #ff6a5c;
+      --accent-2: #dcb45c;
+      --accent-2-soft: #4a3a22;
+      --hairline: #3c2e1f;
+      --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 24px -12px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a120d;
+    --surface: #241a13;
+    --surface-2: #2c2016;
+    --ink: #f3e7d6;
+    --ink-soft: #d8c4a9;
+    --muted: #b09776;
+    --accent: #e2453b;
+    --accent-strong: #ff6a5c;
+    --accent-2: #dcb45c;
+    --accent-2-soft: #4a3a22;
+    --hairline: #3c2e1f;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 24px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans Thai", "Noto Sans", system-ui, sans-serif;
+    padding-inline: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+    padding: 14px 18px calc(14px + 2px);
+    box-shadow: var(--shadow);
+    border-bottom: 2px solid var(--accent-2);
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 2px;
+  }
+  .brand .th {
+    font-family: "Noto Serif Thai", serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #fff5e6;
+    letter-spacing: .01em;
+  }
+  .brand .hk {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--accent-2-soft, #f0d9a0);
+    opacity: .95;
+  }
+  .byline {
+    font-family: "Noto Sans Thai", sans-serif;
+    font-size: .74rem;
+    color: var(--accent-2-soft, #f0d9a0);
+    opacity: .85;
+    margin: 0 0 10px;
+    letter-spacing: .01em;
+  }
+
+  .searchbar {
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 6px 6px 6px 16px;
+    box-shadow: 0 2px 10px -4px rgba(0,0,0,.35);
+  }
+  .searchbar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-family: "Noto Sans Thai", sans-serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    padding: 8px 0;
+    outline: none;
+  }
+  .searchbar input::placeholder { color: var(--muted); }
+  .searchbar button {
+    border: none;
+    background: var(--accent-2);
+    color: #2c1b12;
+    font-weight: 700;
+    font-family: "Noto Sans Thai", sans-serif;
+    font-size: .95rem;
+    border-radius: 999px;
+    padding: 10px 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .08s ease, filter .15s ease;
+  }
+  .searchbar button:active { transform: scale(.96); filter: brightness(.95); }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 18px 16px calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .status:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: .92rem;
+    padding: 18px 4px;
+  }
+  .spinner {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--hairline);
+    border-top-color: var(--accent);
+    animation: spin .8s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+  .query-echo {
+    font-size: .82rem;
+    color: var(--muted);
+    margin: 4px 4px 14px;
+  }
+  .query-echo b { color: var(--ink-soft); font-family: "Noto Serif Thai", serif; }
+  .query-echo .note {
+    display: block;
+    margin-top: 3px;
+    font-size: .78rem;
+    color: var(--muted);
+    font-family: "Noto Serif TC", "Noto Sans Thai", serif;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+  }
+  .empty .glyph {
+    font-family: "Noto Serif TC", serif;
+    font-size: 2.4rem;
+    color: var(--accent-2);
+    opacity: .55;
+    margin-bottom: 10px;
+  }
+  .empty p { margin: 4px 0; font-size: .95rem; line-height: 1.6; }
+
+  .gloss-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .gloss-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .gloss-head .eng {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .gloss-head .pos {
+    font-size: .75rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .gloss-head .direct-badge {
+    font-size: .75rem;
+    color: #0a7d3d;
+    background: color-mix(in srgb, #0a7d3d 12%, transparent);
+    border: 1px solid color-mix(in srgb, #0a7d3d 30%, transparent);
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+
+  .hanzi-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hanzi-row:last-child { border-bottom: none; }
+  .hanzi-row .hz {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: var(--accent-strong);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 1.7em;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .readings {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+  .reading-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    font-size: .95rem;
+  }
+  .reading-line .tailo {
+    font-family: "Noto Sans Thai", sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .reading-line .thai {
+    font-family: "Noto Serif Thai", serif;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .reading-line .sep { color: var(--muted); }
+  .audio-btn {
+    border: none;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent-strong);
+    cursor: pointer;
+    font-size: .9rem;
+    width: 30px;
+    height: 30px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 999px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .audio-btn:active { transform: scale(.92); }
+  .audio-btn.audio-missing {
+    opacity: .35;
+    cursor: not-allowed;
+    background: transparent;
+  }
+
+  .examples-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    margin-top: 4px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .examples-head {
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--hairline);
+    font-family: "Noto Sans Thai", sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    color: var(--ink-soft);
+    letter-spacing: .01em;
+  }
+  .example-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .example-item:last-child { border-bottom: none; }
+  .example-item .ex-hz {
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .example-item .ex-tailo {
+    font-family: "Noto Sans Thai", sans-serif;
+    font-size: .88rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .example-item .ex-mandarin {
+    font-family: "Noto Serif TC", serif;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+</style>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="th">แปลไทย-ฮกเกี้ยน</span>
+    <span class="hk">閩南語</span>
+  </div>
+  <div class="byline">โดย นั่งในวงศ์สุรา</div>
+  <form class="searchbar" id="searchForm">
+    <input id="searchInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off"
+           placeholder="พิมพ์คำไทย / จีน / อังกฤษ เช่น ไก่, 雞, chicken…" value="ไก่">
+    <button type="submit">แปล</button>
+  </form>
+</div>
+
+<main>
+  <div id="statusArea" class="status" hidden>
+    <div class="spinner"></div>
+    <span id="statusText">กำลังโหลดพจนานุกรม…</span>
+  </div>
+  <div id="queryEcho" class="query-echo" hidden></div>
+  <div id="results"></div>
+</main>
+
+<script src="sql-wasm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/cn2t.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Tâi-lô -> Thai phonetic transliteration ----------
+  // Ported 1:1 from the desktop/mobile app's hokkien_core.py
+
+  var TAILO_INITIALS = [
+    ["tsh", "ช"], ["ph", "พ"], ["th", "ท"], ["kh", "ค"], ["ts", "จ"], ["ng", "ง"],
+    ["p", "ป"], ["b", "บ"], ["m", "ม"], ["t", "ต"], ["n", "น"], ["l", "ล"],
+    ["k", "ก"], ["g", "ก"], ["h", "ฮ"], ["s", "ส"], ["j", "หย"]
+  ];
+  var TAILO_VOWELS = [
+    ["iau", "เอียว"], ["uai", "วาย"],
+    ["ia", "เอีย"], ["iu", "อิวว์"], ["io", "เอาะย"], ["ai", "ไอ"], ["au", "เอา"],
+    ["ua", "อัว"], ["ue", "โอย"], ["ui", "อุย"], ["oo", "ออ"],
+    ["a", "อา"], ["i", "อี"], ["u", "อู"], ["e", "เอ"], ["o", "เออ"],
+    // Syllabic nasal nuclei: some syllables have NO vowel at all -- the nasal
+    // itself is the whole rest of the syllable after the initial (e.g. "png"
+    // = p + ng with no vowel, not p + a vowel + ng coda). Rendered with the
+    // short "eu" vowel the way Thai speakers actually say these: png = ปึง.
+    ["ng", "ึง"], ["m", "ึม"]
+  ];
+  var TAILO_NASAL_CODAS = [["ng", "ง"], ["m", "ม"], ["n", "น"]];
+  var TAILO_STOP_CODAS = [["p", "ป"], ["t", "ต"], ["k", "ก"], ["h", "ห์"]];
+  var TAILO_TONE_MARKS = {
+    "́": "้",
+    "̀": "่",
+    "̂": "๋",
+    "̄": "",
+    "̍": ""
+  };
+  var THAI_COMBINING_VOWELS = {};
+  "ัิีึืุู็".split("").forEach(function (c) { THAI_COMBINING_VOWELS[c] = true; });
+  var ANNOTATION_RE = /^【.*?】/;
+  var COMBINING_RE = /\p{Mn}/u;
+
+  function stripTailoTone(syllable) {
+    var nfd = syllable.normalize("NFD");
+    var thaiToneMark = "";
+    var plainChars = [];
+    for (var i = 0; i < nfd.length; i++) {
+      var ch = nfd[i];
+      if (Object.prototype.hasOwnProperty.call(TAILO_TONE_MARKS, ch)) {
+        thaiToneMark = TAILO_TONE_MARKS[ch];
+      } else if (!COMBINING_RE.test(ch)) {
+        plainChars.push(ch);
+      }
+    }
+    return [plainChars.join(""), thaiToneMark];
+  }
+
+  function matchPrefix(table, text) {
+    for (var i = 0; i < table.length; i++) {
+      if (text.startsWith(table[i][0])) return table[i];
+    }
+    return [null, null];
+  }
+
+  function convertTailoSyllable(syllableRaw) {
+    var parts = stripTailoTone(syllableRaw.toLowerCase());
+    var plain = parts[0], toneMark = parts[1];
+
+    // Bare syllabic nasal with NO initial consonant at all -- the whole
+    // syllable is just "ng" or "m" (e.g. 黃 "n̂g" = yellow, 毋 "m̄" = not).
+    // Without this check, normal initial-matching below would consume the
+    // "m"/"ng" itself as if it were a consonant onset (both are valid
+    // initials elsewhere), leaving nothing for the vowel step and failing.
+    if (plain === "ng" || plain === "m") {
+      var nucleusThai = plain === "ng" ? "ึง" : "ึม";
+      var bareAssembled = "อ" + nucleusThai;
+      var bareToneAt = 1;
+      while (bareToneAt < bareAssembled.length && THAI_COMBINING_VOWELS[bareAssembled[bareToneAt]]) bareToneAt += 1;
+      if (toneMark) bareAssembled = bareAssembled.slice(0, bareToneAt) + toneMark + bareAssembled.slice(bareToneAt);
+      return bareAssembled;
+    }
+
+    var initial = matchPrefix(TAILO_INITIALS, plain);
+    var initialKey = initial[0], initialThai = initial[1];
+    var rest = initialKey ? plain.slice(initialKey.length) : plain;
+    if (!initialKey) initialThai = "อ";
+
+    var nasalized = false, codaThai = "";
+    if (rest.endsWith("nnh") && rest.length > 3) {
+      // Nasalized vowel PLUS a glottal-stop coda together (e.g. "sannh" =
+      // s + a + nasalization + stop-h, confirmed reading "ซาน์ห์") -- must be
+      // checked before the plain "nn" case below, since "nnh" also ends in "nn".
+      nasalized = true;
+      codaThai = "ห์";
+      rest = rest.slice(0, -3);
+    } else if (rest.endsWith("nn") && rest.length > 2) {
+      nasalized = true;
+      rest = rest.slice(0, -2);
+    } else {
+      outer:
+      for (var g = 0; g < 2; g++) {
+        var group = g === 0 ? TAILO_NASAL_CODAS : TAILO_STOP_CODAS;
+        for (var i = 0; i < group.length; i++) {
+          var key = group[i][0], val = group[i][1];
+          if (rest.endsWith(key) && rest.length > key.length) {
+            rest = rest.slice(0, -key.length);
+            codaThai = val;
+            break outer;
+          }
+        }
+      }
+    }
+
+    var vowelMatch = matchPrefix(TAILO_VOWELS, rest);
+    var vowelKey = vowelMatch[0], vowelThai = vowelMatch[1];
+    if (vowelKey !== rest || vowelThai === null) return null;
+
+    var assembled, toneInsertAt;
+    if (vowelThai.indexOf("อ") !== -1) {
+      var idx = vowelThai.indexOf("อ");
+      assembled = vowelThai.slice(0, idx) + initialThai + vowelThai.slice(idx + 1);
+      toneInsertAt = idx + initialThai.length;
+    } else {
+      var leading = { "เ": 1, "แ": 1, "โ": 1, "ใ": 1, "ไ": 1 };
+      if (vowelThai && leading[vowelThai[0]]) {
+        assembled = vowelThai[0] + initialThai + vowelThai.slice(1);
+        toneInsertAt = 1 + initialThai.length;
+      } else {
+        assembled = initialThai + vowelThai;
+        toneInsertAt = initialThai.length;
+      }
+    }
+
+    while (toneInsertAt < assembled.length && THAI_COMBINING_VOWELS[assembled[toneInsertAt]]) {
+      toneInsertAt += 1;
+    }
+    if (toneMark) {
+      assembled = assembled.slice(0, toneInsertAt) + toneMark + assembled.slice(toneInsertAt);
+    }
+    if (nasalized) assembled += "น์";
+    if (codaThai) assembled += codaThai;
+    return assembled;
+  }
+
+  function tailoAltToThai(altRaw) {
+    var alt = altRaw.replace(ANNOTATION_RE, "").trim();
+    if (!alt) return null;
+    var wordsOut = [];
+    var words = alt.split(" ");
+    for (var w = 0; w < words.length; w++) {
+      if (!words[w]) continue;
+      var syllablesOut = [];
+      var syls = words[w].split("-");
+      for (var s = 0; s < syls.length; s++) {
+        if (!syls[s]) continue;
+        var converted = convertTailoSyllable(syls[s]);
+        if (converted === null) return null;
+        syllablesOut.push(converted);
+      }
+      if (syllablesOut.length) wordsOut.push(syllablesOut.join(""));
+    }
+    return wordsOut.length ? wordsOut.join(" ") : null;
+  }
+
+  function tailoReadingToThai(readingRaw) {
+    var reading = readingRaw.trim();
+    if (!reading) return null;
+    var thaiAlts = [];
+    var alts = reading.split("/");
+    for (var i = 0; i < alts.length; i++) {
+      var thaiAlt = tailoAltToThai(alts[i]);
+      if (thaiAlt === null) return null;
+      thaiAlts.push(thaiAlt);
+    }
+    return thaiAlts.length ? thaiAlts.join("/") : null;
+  }
+
+  // ---------- Script detection (Thai / Chinese / English) ----------
+  // Ported 1:1 from hokkien_core.py's detect_script (same Unicode ranges).
+
+  var THAI_RE = /[฀-๿]/;
+  var CJK_RE = /[一-鿿㐀-䶿]/;
+  var ENGLISH_RE = /[A-Za-z]/;
+
+  function detectScript(text) {
+    if (THAI_RE.test(text)) return "thai";
+    if (CJK_RE.test(text)) return "chinese";
+    if (ENGLISH_RE.test(text)) return "english";
+    return "unknown";
+  }
+
+  // Simplified -> Traditional (Taiwan) conversion, matching Python's OpenCC("s2tw").
+  // Loaded from the opencc-js CDN script (dist/umd/cn2t.js); falls back to an
+  // identity function if the CDN script failed to load (e.g. offline).
+  var openccConverter = (window.OpenCC && window.OpenCC.Converter)
+    ? window.OpenCC.Converter({ from: "cn", to: "tw" })
+    : function (s) { return s; };
+
+  // ---------- DB lookup pipeline ----------
+  // Thai  -> English -> 漢字 -> Tâi-lô   (translateThaiWord)
+  // 漢字  -> Tâi-lô                       (lookupHanzi, for Chinese input)
+  // English -> 漢字 -> Tâi-lô            (hokkienForEnglish, for English input)
+
+  var db = null;
+
+  function escapeLike(s) {
+    return s.replace(/[\\%_]/g, function (c) { return "\\" + c; });
+  }
+
+  // ---------- Real pronunciation audio (from the official MOE dictionary) ----------
+  // Only available when this page is served alongside an actual "sutiau/" folder
+  // of downloaded recordings -- true on the local-run copy and on the GitHub
+  // Pages / installed-app copy, but not on the online Artifact version, which
+  // doesn't bundle the ~330MB of audio files. Detected by probing for the
+  // folder once at startup (resolved before the first search renders) rather
+  // than guessing from the hostname, so the same file works everywhere.
+  var AUDIO_AVAILABLE = false;
+  function probeAudioAvailable() {
+    return fetch("sutiau/", { method: "HEAD" })
+      .then(function (r) { AUDIO_AVAILABLE = r.status !== 404; })
+      .catch(function () { AUDIO_AVAILABLE = false; });
+  }
+
+  function queryAudioPath(hanzi, tailo) {
+    var stmt = db.prepare("SELECT audio_path FROM kautian_audio WHERE hanzi = ? AND tailo = ?");
+    stmt.bind([hanzi, tailo]);
+    var path = null;
+    if (stmt.step()) path = stmt.getAsObject().audio_path;
+    stmt.free();
+    return path;
+  }
+
+  window.__playHokkienAudio = function (relPath, btnEl) {
+    try {
+      var audio = new Audio("sutiau/" + relPath);
+      audio.addEventListener("error", function () {
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.classList.add("audio-missing");
+          btnEl.title = "ไม่พบไฟล์เสียง (ต้องเปิดผ่านโฟลเดอร์ในเครื่องที่มี sutiau/)";
+        }
+      });
+      audio.play().catch(function () {
+        if (btnEl) btnEl.classList.add("audio-missing");
+      });
+    } catch (e) {
+      if (btnEl) btnEl.classList.add("audio-missing");
+    }
+  };
+
+  function lookupHanzi(hanzi) {
+    var stmt = db.prepare("SELECT tailo FROM kautian WHERE hanzi = ?");
+    stmt.bind([hanzi]);
+    var exact = [];
+    while (stmt.step()) exact.push(stmt.getAsObject().tailo);
+    stmt.free();
+    if (exact.length) {
+      var m = {};
+      m[hanzi] = exact;
+      return m;
+    }
+
+    var stmt2 = db.prepare("SELECT hanzi, tailo FROM kautian WHERE hanzi LIKE ? ESCAPE '\\'");
+    stmt2.bind([escapeLike(hanzi) + "【%"]); // hanzi + "【%"
+    var matches = {};
+    while (stmt2.step()) {
+      var row = stmt2.getAsObject();
+      if (!matches[row.hanzi]) matches[row.hanzi] = [];
+      matches[row.hanzi].push(row.tailo);
+    }
+    stmt2.free();
+    return Object.keys(matches).length ? matches : null;
+  }
+
+  function queryExamples(hanzi, tailo, limit) {
+    limit = limit || 3;
+    var stmt = db.prepare(
+      "SELECT ex_hanzi, ex_tailo, ex_mandarin FROM examples WHERE hanzi = ? AND tailo = ? ORDER BY rowid LIMIT ?"
+    );
+    stmt.bind([hanzi, tailo, limit]);
+    var out = [];
+    while (stmt.step()) out.push(stmt.getAsObject());
+    stmt.free();
+    return out;
+  }
+
+  // Many Hokkien words use entirely different characters from their Mandarin
+  // equivalent (e.g. Mandarin 不好意思 "embarrassed" is 歹勢 in Hokkien, not the
+  // same hanzi at all) — so an exact hanzi match against `kautian` can miss.
+  // `vocab_compare` is the MOE dictionary's own Mandarin<->Hokkien comparison
+  // table (詞彙比較), built for exactly this mismatch; use it as a fallback.
+  function queryVocabCompare(mandarinWord, maxCandidates) {
+    maxCandidates = maxCandidates || 8;
+    var stmt = db.prepare("SELECT DISTINCT hanzi, tailo FROM vocab_compare WHERE mandarin = ? LIMIT ?");
+    stmt.bind([mandarinWord, maxCandidates]);
+    var out = [];
+    while (stmt.step()) out.push(stmt.getAsObject());
+    stmt.free();
+    return out;
+  }
+
+  function translateChineseWord(text) {
+    var traditional = openccConverter(text);
+    var matches = lookupHanzi(traditional);
+    var bridged = false;
+    if (!matches) {
+      var bridgedRows = queryVocabCompare(traditional, 8);
+      if (bridgedRows.length) {
+        matches = {};
+        bridgedRows.forEach(function (row) {
+          if (!matches[row.hanzi]) matches[row.hanzi] = [];
+          matches[row.hanzi].push(row.tailo);
+        });
+        bridged = true;
+      }
+    }
+    var note = null;
+    if (traditional !== text) {
+      note = "แปลงจากตัวย่อ “" + text + "” เป็นตัวเต็ม “" + traditional + "”";
+    }
+    if (bridged) {
+      var bridgeNote = "ฮกเกี้ยนใช้คำนี้ต่างจากจีนกลาง แสดงคำที่ใกล้เคียงที่สุด";
+      note = note ? note + " · " + bridgeNote : bridgeNote;
+    }
+    return { traditional: traditional, matches: matches, note: note };
+  }
+
+  function queryHanziForGloss(gloss) {
+    var out = [];
+    var stmt = db.prepare("SELECT hanzi FROM cedict_gloss WHERE gloss = ?");
+    stmt.bind([gloss]);
+    while (stmt.step()) out.push(stmt.getAsObject().hanzi);
+    stmt.free();
+    return out;
+  }
+
+  function hokkienForEnglish(eng, maxCandidates) {
+    maxCandidates = maxCandidates || 6;
+    var lower = eng.toLowerCase();
+    var hanziList = queryHanziForGloss(lower);
+    if (hanziList.length === 0) hanziList = queryHanziForGloss("to " + lower);
+
+    var seen = {};
+    var uniq = [];
+    hanziList.forEach(function (h) { if (!seen[h]) { seen[h] = true; uniq.push(h); } });
+    uniq.sort(function (a, b) { return a.length - b.length; });
+    var candidates = uniq.slice(0, maxCandidates);
+
+    var pairs = [];
+    var pairSeen = {};
+    function addPair(hanzi, readings) {
+      if (!readings.length || pairSeen[hanzi]) return;
+      pairSeen[hanzi] = true;
+      pairs.push({ hanzi: hanzi, readings: readings });
+    }
+
+    candidates.forEach(function (hanzi) {
+      var stmt = db.prepare("SELECT tailo FROM kautian WHERE hanzi = ?");
+      stmt.bind([hanzi]);
+      var readings = [];
+      while (stmt.step()) readings.push(stmt.getAsObject().tailo);
+      stmt.free();
+
+      if (readings.length) {
+        addPair(hanzi, readings);
+      } else {
+        // No exact Hokkien entry for this Mandarin-gloss hanzi — the Hokkien
+        // word for this concept may use different characters entirely.
+        // Bridge via the MOE dictionary's Mandarin<->Hokkien comparison table.
+        var bridgedRows = queryVocabCompare(hanzi, maxCandidates);
+        var byHanzi = {};
+        bridgedRows.forEach(function (row) {
+          if (!byHanzi[row.hanzi]) byHanzi[row.hanzi] = [];
+          byHanzi[row.hanzi].push(row.tailo);
+        });
+        Object.keys(byHanzi).forEach(function (h) { addPair(h, byHanzi[h]); });
+      }
+    });
+    return pairs;
+  }
+
+  // Direct Thai->Hokkien gloss table: AI-generated Thai glosses for Hokkien
+  // headwords that have example sentences (10,794-word target set from the
+  // MOE dictionary; ~8,400 done so far, more being added incrementally).
+  // Tried FIRST on every Thai search, because it skips the English/Mandarin
+  // hop entirely -- so it still finds words whose Hokkien vocabulary differs
+  // from Mandarin (the case the two-hop pipeline below can miss even with
+  // the vocab_compare bridge, when no Mandarin bridge entry exists either).
+  function queryThaiGlossPairs(thaiWord, maxCandidates) {
+    maxCandidates = maxCandidates || 8;
+    var stmt = db.prepare("SELECT hanzi, tailo FROM thai_gloss WHERE thai = ? LIMIT ?");
+    stmt.bind([thaiWord, maxCandidates]);
+    var byHanzi = {};
+    var order = [];
+    while (stmt.step()) {
+      var row = stmt.getAsObject();
+      if (!byHanzi[row.hanzi]) { byHanzi[row.hanzi] = []; order.push(row.hanzi); }
+      byHanzi[row.hanzi].push(row.tailo);
+    }
+    stmt.free();
+    return order.map(function (h) { return { hanzi: h, readings: byHanzi[h] }; });
+  }
+
+  function translateThaiWord(thaiWord, maxPerGloss) {
+    maxPerGloss = maxPerGloss || 6;
+    var groups = [];
+    var globalSeen = {}; // hanzi\u0001tailo already shown, so the two-hop pipeline below doesn't repeat a pair the direct table already surfaced
+
+    function markSeen(pairs) {
+      pairs.forEach(function (p) {
+        p.readings.forEach(function (r) { globalSeen[p.hanzi + "\u0001" + r] = true; });
+      });
+    }
+    function dedupe(pairs) {
+      return pairs.map(function (p) {
+        var readings = p.readings.filter(function (r) { return !globalSeen[p.hanzi + "\u0001" + r]; });
+        return { hanzi: p.hanzi, readings: readings };
+      }).filter(function (p) { return p.readings.length; });
+    }
+
+    var directPairs = queryThaiGlossPairs(thaiWord, maxPerGloss);
+    if (directPairs.length) {
+      groups.push({ eng: null, pos: null, direct: true, pairs: directPairs });
+      markSeen(directPairs);
+    }
+
+    // lexitron stores homograph senses with a trailing " N" on the Thai word
+    // itself (e.g. "ขัน 1" = bowl, "ขัน 2" = tighten, "ขัน 3" = crow,
+    // "ขัน 4" = funny) rather than as a separate column, so a plain exact
+    // match on the bare word misses every sense but always would (588 words
+    // affected in this dictionary). Match the bare word AND any "word N"
+    // homograph variant.
+    var stmt = db.prepare("SELECT english, pos FROM lexitron WHERE thai = ? OR thai LIKE ? ESCAPE '\\'");
+    stmt.bind([thaiWord, escapeLike(thaiWord) + " %"]);
+    var glosses = [];
+    while (stmt.step()) {
+      var row = stmt.getAsObject();
+      glosses.push([row.english, row.pos]);
+    }
+    stmt.free();
+
+    glosses.forEach(function (g) {
+      var pairs = dedupe(hokkienForEnglish(g[0], maxPerGloss));
+      if (pairs.length) {
+        groups.push({ eng: g[0], pos: g[1], pairs: pairs });
+        markSeen(pairs);
+      }
+    });
+
+    if (!groups.length) return null;
+    return groups;
+  }
+
+  // ---------- UI ----------
+
+  var $status = document.getElementById("statusArea");
+  var $statusText = document.getElementById("statusText");
+  var $results = document.getElementById("results");
+  var $echo = document.getElementById("queryEcho");
+  var $input = document.getElementById("searchInput");
+  var $form = document.getElementById("searchForm");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function renderEmpty(word) {
+    $results.innerHTML =
+      '<div class="empty"><div class="glyph">無</div>' +
+      "<p>ไม่พบคำว่า “" + esc(word) + "” ในพจนานุกรม</p>" +
+      "<p>ลองพิมพ์คำเดี่ยวๆ ที่เป็นคำหลัก เช่น คำนาม กริยา หรือคำคุณศัพท์พื้นฐาน</p></div>";
+  }
+
+  function renderUnknown(word) {
+    $results.innerHTML =
+      '<div class="empty"><div class="glyph">?</div>' +
+      "<p>ไม่รู้จักตัวอักษรของ “" + esc(word) + "”</p>" +
+      "<p>รองรับเฉพาะภาษาไทย จีน (ตัวย่อ/ตัวเต็ม) หรืออังกฤษเท่านั้น</p></div>";
+  }
+
+  function renderResults(word, groups, showHeader) {
+    var html = "";
+    var seenPairs = {};
+    var pairKeys = []; // ordered list of distinct hanzi/tailo pairs shown, for the examples section
+
+    groups.forEach(function (g) {
+      if (!g.pairs.length) return;
+      html += '<div class="gloss-card">';
+      if (showHeader && g.direct) {
+        html += '<div class="gloss-head"><span class="direct-badge">คำแปลตรงจากฮกเกี้ยน</span></div>';
+      } else if (showHeader && g.eng) {
+        html += '<div class="gloss-head">' +
+          '<span class="eng">' + esc(g.eng) + "</span>" +
+          (g.pos ? '<span class="pos">' + esc(g.pos) + "</span>" : "") +
+          "</div>";
+      }
+      g.pairs.forEach(function (p) {
+        var readingHtml = p.readings.map(function (r) {
+          var thai = tailoReadingToThai(r);
+          var line = '<span class="tailo">' + esc(r) + "</span>";
+          if (thai) line += '<span class="sep">·</span><span class="thai">' + esc(thai) + "</span>";
+          if (AUDIO_AVAILABLE) {
+            var audioPath = queryAudioPath(p.hanzi, r);
+            if (audioPath) {
+              line += '<button type="button" class="audio-btn" ' +
+                'onclick="window.__playHokkienAudio(\'' + esc(audioPath) + '\', this)" ' +
+                'title="ฟังเสียงจริงจากพจนานุกรม" aria-label="ฟังเสียง">🔊</button>';
+            }
+          }
+          return '<span class="reading-line">' + line + "</span>";
+        }).join("");
+        html += '<div class="hanzi-row"><div class="hz">' + esc(p.hanzi) + '</div>' +
+          '<div class="readings">' + readingHtml + "</div></div>";
+
+        p.readings.forEach(function (r) {
+          var key = p.hanzi + "\u0001" + r;
+          if (!seenPairs[key]) { seenPairs[key] = true; pairKeys.push([p.hanzi, r]); }
+        });
+      });
+      html += "</div>";
+    });
+    if (!html) {
+      renderEmpty(word);
+      return;
+    }
+
+    html += buildExamplesHtml(pairKeys);
+    $results.innerHTML = html;
+  }
+
+  // Collects example sentences (from the MOE Taiwanese Hokkien dictionary's 例句
+  // sheet) for the hanzi/tailo readings shown in this search, de-duplicated,
+  // capped so a common word with many examples doesn't flood the page.
+  function buildExamplesHtml(pairKeys) {
+    var seenSentences = {};
+    var items = [];
+    var TOTAL_CAP = 6, PER_PAIR_CAP = 3;
+
+    for (var i = 0; i < pairKeys.length && items.length < TOTAL_CAP; i++) {
+      var hanzi = pairKeys[i][0], tailo = pairKeys[i][1];
+      var exs = queryExamples(hanzi, tailo, PER_PAIR_CAP);
+      for (var j = 0; j < exs.length && items.length < TOTAL_CAP; j++) {
+        var ex = exs[j];
+        var key = ex.ex_hanzi + "\u0001" + ex.ex_tailo;
+        if (seenSentences[key]) continue;
+        seenSentences[key] = true;
+        items.push(ex);
+      }
+    }
+
+    if (!items.length) return "";
+
+    var html = '<div class="examples-card"><div class="examples-head">ตัวอย่างประโยค</div>';
+    items.forEach(function (ex) {
+      html += '<div class="example-item">' +
+        '<div class="ex-hz">' + esc(ex.ex_hanzi) + "</div>" +
+        '<div class="ex-tailo">' + esc(ex.ex_tailo) + "</div>" +
+        '<div class="ex-mandarin">' + esc(ex.ex_mandarin) + "</div>" +
+        "</div>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function doSearch(word) {
+    word = word.trim();
+    if (!word) return;
+    $echo.hidden = false;
+    $echo.innerHTML = 'ผลการค้นหาสำหรับ <b>' + esc(word) + "</b>";
+    if (!db) return; // still loading
+
+    var script = detectScript(word);
+
+    if (script === "thai") {
+      var groups = translateThaiWord(word, 6);
+      if (!groups) { renderEmpty(word); return; }
+      renderResults(word, groups, true);
+      return;
+    }
+
+    if (script === "chinese") {
+      var zh = translateChineseWord(word);
+      if (zh.note) {
+        $echo.innerHTML += '<span class="note">(' + esc(zh.note) + ')</span>';
+      }
+      if (!zh.matches) { renderEmpty(zh.traditional); return; }
+      var zhPairs = Object.keys(zh.matches).map(function (k) {
+        return { hanzi: k, readings: zh.matches[k] };
+      });
+      renderResults(word, [{ eng: null, pos: null, pairs: zhPairs }], false);
+      return;
+    }
+
+    if (script === "english") {
+      var enPairs = hokkienForEnglish(word, 6);
+      if (!enPairs.length) { renderEmpty(word); return; }
+      renderResults(word, [{ eng: null, pos: null, pairs: enPairs }], false);
+      return;
+    }
+
+    renderUnknown(word);
+  }
+
+  $form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    doSearch($input.value);
+  });
+
+  // ---------- Boot: load sql.js + the dictionary database ----------
+
+  function setStatus(text) {
+    $status.hidden = false;
+    $statusText.textContent = text;
+  }
+
+  Promise.all([
+    window
+      .initSqlJs({ locateFile: function (file) { return file; } })
+      .then(function (SQL) {
+        setStatus("กำลังดาวน์โหลดฐานข้อมูล (~10 MB)…");
+        return fetch("thaihokkien-data.wasm")
+          .then(function (r) {
+            if (!r.ok) throw new Error("fetch failed: " + r.status);
+            return r.arrayBuffer();
+          })
+          .then(function (buf) {
+            db = new SQL.Database(new Uint8Array(buf));
+          });
+      }),
+    probeAudioAvailable()
+  ])
+    .then(function () {
+      $status.hidden = true;
+      doSearch($input.value);
+    })
+    .catch(function (err) {
+      setStatus("โหลดพจนานุกรมไม่สำเร็จ: " + err.message);
+      console.error(err);
+    });
+
+  // ---------- PWA: service worker (offline caching) ----------
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
+  setStatus("กำลังโหลดพจนานุกรม…");
+})();
+</script>
+
+</body></html>
