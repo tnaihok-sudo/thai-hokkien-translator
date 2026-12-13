@@ -599,13 +599,19 @@
     }
   }
 
+  // Returns {path, source} or null. `source` is null when the recording is this
+  // word's own; otherwise it's the headword whose identical-sounding recording
+  // is being reused (same Tâi-lô spelling = same pronunciation, tones included).
   function queryAudioPath(hanzi, tailo) {
-    var stmt = db.prepare("SELECT audio_path FROM kautian_audio WHERE hanzi = ? AND tailo = ?");
+    var stmt = db.prepare("SELECT audio_path, source_hanzi FROM kautian_audio WHERE hanzi = ? AND tailo = ?");
     stmt.bind([hanzi, tailo]);
-    var path = null;
-    if (stmt.step()) path = stmt.getAsObject().audio_path;
+    var hit = null;
+    if (stmt.step()) {
+      var row = stmt.getAsObject();
+      hit = { path: row.audio_path, source: row.source_hanzi ? String(row.source_hanzi).split("【")[0] : null };
+    }
     stmt.free();
-    return path;
+    return hit;
   }
 
   window.__playHokkienAudio = function (relPath, btnEl) {
@@ -880,11 +886,14 @@
           var line = '<span class="tailo">' + esc(r) + "</span>";
           if (thai) line += '<span class="sep">·</span><span class="thai">' + esc(thai) + "</span>";
           if (AUDIO_AVAILABLE) {
-            var audioPath = queryAudioPath(p.hanzi, r);
-            if (audioPath) {
+            var audio = queryAudioPath(p.hanzi, r);
+            if (audio) {
+              var tip = (audio.source && audio.source !== p.hanzi)
+                ? "ฟังเสียง (ใช้เสียงจากคำ " + audio.source + " ที่อ่านเหมือนกัน)"
+                : "ฟังเสียงจริงจากพจนานุกรม";
               line += '<button type="button" class="audio-btn" ' +
-                'onclick="window.__playHokkienAudio(\'' + esc(audioPath) + '\', this)" ' +
-                'title="ฟังเสียงจริงจากพจนานุกรม" aria-label="ฟังเสียง">🔊</button>';
+                'onclick="window.__playHokkienAudio(\'' + esc(audio.path) + '\', this)" ' +
+                'title="' + esc(tip) + '" aria-label="' + esc(tip) + '">🔊</button>';
             }
           }
           return '<span class="reading-line">' + line + "</span>";
