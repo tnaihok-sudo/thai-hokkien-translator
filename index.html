@@ -1011,12 +1011,13 @@
   }
 
   // Collects example sentences (from the MOE Taiwanese Hokkien dictionary's 例句
-  // sheet) for the hanzi/tailo readings shown in this search, de-duplicated,
-  // capped so a common word with many examples doesn't flood the page.
+  // sheet) for the hanzi/tailo readings shown in this search, de-duplicated.
+  // Shows all of them (the user asked for no cap; the busiest common words top out
+  // around 30-35 sentences, and the card sits below the main results anyway).
   function buildExamplesHtml(pairKeys) {
     var seenSentences = {};
     var items = [];
-    var TOTAL_CAP = 10, PER_PAIR_CAP = 10;
+    var TOTAL_CAP = 100000, PER_PAIR_CAP = 100000;
 
     for (var i = 0; i < pairKeys.length && items.length < TOTAL_CAP; i++) {
       var hanzi = pairKeys[i][0], tailo = pairKeys[i][1];
