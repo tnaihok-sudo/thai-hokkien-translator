@@ -574,14 +574,26 @@
   // Only available when this page is served alongside an actual "sutiau/" folder
   // of downloaded recordings -- true on the local-run copy and on the GitHub
   // Pages / installed-app copy, but not on the online Artifact version, which
-  // doesn't bundle the ~330MB of audio files. Detected by probing for the
-  // folder once at startup (resolved before the first search renders) rather
-  // than guessing from the hostname, so the same file works everywhere.
+  // doesn't bundle the ~330MB of audio files. Detected by probing for one real,
+  // known-to-exist audio file once at startup (after the db loads, resolved
+  // before the first search renders) rather than guessing from the hostname or
+  // checking the bare "sutiau/" folder -- a plain static host like GitHub Pages
+  // returns 404 for a directory with no index file (unlike a local
+  // "python -m http.server", which auto-generates a directory listing), so
+  // probing the folder itself gave a false negative there.
   var AUDIO_AVAILABLE = false;
   function probeAudioAvailable() {
-    return fetch("sutiau/", { method: "HEAD" })
-      .then(function (r) { AUDIO_AVAILABLE = r.status !== 404; })
-      .catch(function () { AUDIO_AVAILABLE = false; });
+    try {
+      var stmt = db.prepare("SELECT audio_path FROM kautian_audio LIMIT 1");
+      var samplePath = stmt.step() ? stmt.getAsObject().audio_path : null;
+      stmt.free();
+      if (!samplePath) return Promise.resolve();
+      return fetch("sutiau/" + samplePath, { method: "HEAD" })
+        .then(function (r) { AUDIO_AVAILABLE = r.ok; })
+        .catch(function () { AUDIO_AVAILABLE = false; });
+    } catch (e) {
+      return Promise.resolve();
+    }
   }
 
   function queryAudioPath(hanzi, tailo) {
@@ -978,22 +990,20 @@
     $statusText.textContent = text;
   }
 
-  Promise.all([
-    window
-      .initSqlJs({ locateFile: function (file) { return file; } })
-      .then(function (SQL) {
-        setStatus("กำลังดาวน์โหลดฐานข้อมูล (~10 MB)…");
-        return fetch("thaihokkien-data.wasm")
-          .then(function (r) {
-            if (!r.ok) throw new Error("fetch failed: " + r.status);
-            return r.arrayBuffer();
-          })
-          .then(function (buf) {
-            db = new SQL.Database(new Uint8Array(buf));
-          });
-      }),
-    probeAudioAvailable()
-  ])
+  window
+    .initSqlJs({ locateFile: function (file) { return file; } })
+    .then(function (SQL) {
+      setStatus("กำลังดาวน์โหลดฐานข้อมูล (~10 MB)…");
+      return fetch("thaihokkien-data.wasm")
+        .then(function (r) {
+          if (!r.ok) throw new Error("fetch failed: " + r.status);
+          return r.arrayBuffer();
+        })
+        .then(function (buf) {
+          db = new SQL.Database(new Uint8Array(buf));
+          return probeAudioAvailable();
+        });
+    })
     .then(function () {
       $status.hidden = true;
       doSearch($input.value);
