@@ -300,6 +300,23 @@
     cursor: not-allowed;
     background: transparent;
   }
+  /* Syllable-joined (synthetic) audio: visibly different from real recordings */
+  .audio-btn.audio-concat {
+    background: transparent;
+    border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+    line-height: 25px;
+  }
+  .audio-btn.audio-playing { opacity: .6; }
+  .audio-tag {
+    font-size: .68rem;
+    line-height: 1.3;
+    color: var(--muted);
+    border: 1px dashed var(--hairline);
+    border-radius: 999px;
+    padding: 1px 7px;
+    white-space: nowrap;
+    align-self: center;
+  }
 
   .examples-card {
     background: var(--surface);
@@ -599,20 +616,87 @@
     }
   }
 
-  // Returns {path, source} or null. `source` is null when the recording is this
-  // word's own; otherwise it's the headword whose identical-sounding recording
-  // is being reused (same Tâi-lô spelling = same pronunciation, tones included).
+  // Returns {path, source, kind} or null.
+  //   kind null            -> the word's own recording
+  //   kind "homophone"     -> reused recording of an identical-sounding headword
+  //                           (same Tâi-lô spelling = same pronunciation); source = that word
+  //   kind "concat"        -> synthetic: single-syllable recordings joined together, with
+  //                           non-final syllables taken from recordings already in their
+  //                           tone-sandhi (變調) tone; path = "a.mp3|b.mp3", source = "分+長"
+  //   kind "concat-partial"-> same, but at least one non-final syllable had no recording
+  //                           in its sandhi tone and keeps its citation tone (may sound wrong)
   function queryAudioPath(hanzi, tailo) {
-    var stmt = db.prepare("SELECT audio_path, source_hanzi FROM kautian_audio WHERE hanzi = ? AND tailo = ?");
+    var stmt = db.prepare("SELECT audio_path, source_hanzi, kind FROM kautian_audio WHERE hanzi = ? AND tailo = ?");
     stmt.bind([hanzi, tailo]);
     var hit = null;
     if (stmt.step()) {
       var row = stmt.getAsObject();
-      hit = { path: row.audio_path, source: row.source_hanzi ? String(row.source_hanzi).split("【")[0] : null };
+      hit = {
+        path: row.audio_path,
+        source: row.source_hanzi ? String(row.source_hanzi).split("【")[0] : null,
+        kind: row.kind || null
+      };
     }
     stmt.free();
     return hit;
   }
+
+  // Plays several single-syllable recordings back to back as one word. Uses Web Audio so
+  // the leading/trailing silence baked into each mp3 can be trimmed; otherwise the word
+  // comes out as separate, widely spaced syllables.
+  var audioCtx = null;
+  function trimSilence(buf) {
+    var data = buf.getChannelData(0), peak = 0, i;
+    for (i = 0; i < data.length; i++) { var v = Math.abs(data[i]); if (v > peak) peak = v; }
+    var thr = Math.max(peak * 0.06, 0.003), start = 0, end = data.length - 1;
+    while (start < data.length && Math.abs(data[start]) < thr) start++;
+    while (end > start && Math.abs(data[end]) < thr) end--;
+    var pad = Math.floor(buf.sampleRate * 0.015);
+    start = Math.max(0, start - pad);
+    end = Math.min(data.length - 1, end + pad);
+    return data.slice(start, end + 1);
+  }
+  window.__playHokkienConcat = function (joinedPaths, btnEl) {
+    function fail() {
+      if (!btnEl) return;
+      btnEl.disabled = true;
+      btnEl.classList.remove("audio-playing");
+      btnEl.classList.add("audio-missing");
+    }
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return fail();
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (btnEl) btnEl.classList.add("audio-playing");
+      var paths = String(joinedPaths).split("|");
+      Promise.all(paths.map(function (p) {
+        return fetch("sutiau/" + p)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+          .then(function (ab) {
+            return new Promise(function (res, rej) { audioCtx.decodeAudioData(ab, res, rej); });
+          });
+      })).then(function (bufs) {
+        var rate = audioCtx.sampleRate, gap = Math.floor(rate * 0.02), fade = Math.floor(rate * 0.008);
+        var pieces = bufs.map(trimSilence), total = 0;
+        pieces.forEach(function (pc) { total += pc.length + gap; });
+        var out = audioCtx.createBuffer(1, total, rate), od = out.getChannelData(0), pos = 0;
+        pieces.forEach(function (pc) {
+          for (var i = 0; i < pc.length; i++) {
+            var g = 1;
+            if (i < fade) g = i / fade; else if (i > pc.length - fade) g = (pc.length - i) / fade;
+            od[pos + i] = pc[i] * g;
+          }
+          pos += pc.length + gap;
+        });
+        var src = audioCtx.createBufferSource();
+        src.buffer = out;
+        src.connect(audioCtx.destination);
+        src.onended = function () { if (btnEl) btnEl.classList.remove("audio-playing"); };
+        src.start();
+      }).catch(fail);
+    } catch (e) { fail(); }
+  };
 
   window.__playHokkienAudio = function (relPath, btnEl) {
     try {
@@ -887,7 +971,16 @@
           if (thai) line += '<span class="sep">·</span><span class="thai">' + esc(thai) + "</span>";
           if (AUDIO_AVAILABLE) {
             var audio = queryAudioPath(p.hanzi, r);
-            if (audio) {
+            if (audio && audio.kind && audio.kind.indexOf("concat") === 0) {
+              var ctip = "เสียงต่อพยางค์ ไม่ใช่เสียงจริง — นำเสียงอ่านทีละตัว (" + audio.source + ") มาต่อกัน" +
+                (audio.kind === "concat-partial"
+                  ? " บางพยางค์ไม่มีเสียงหลังเปลี่ยนวรรณยุกต์ (變調) จึงยังเป็นวรรณยุกต์เดิม อาจออกเสียงผิด"
+                  : " ปรับวรรณยุกต์ตามการเปลี่ยนเสียง (變調) แล้วโดยประมาณ");
+              line += '<button type="button" class="audio-btn audio-concat" ' +
+                'onclick="window.__playHokkienConcat(\'' + esc(audio.path) + '\', this)" ' +
+                'title="' + esc(ctip) + '" aria-label="' + esc(ctip) + '">🔊</button>' +
+                '<span class="audio-tag" title="' + esc(ctip) + '">เสียงต่อพยางค์ ไม่ใช่เสียงจริง</span>';
+            } else if (audio) {
               var tip = (audio.source && audio.source !== p.hanzi)
                 ? "ฟังเสียง (ใช้เสียงจากคำ " + audio.source + " ที่อ่านเหมือนกัน)"
                 : "ฟังเสียงจริงจากพจนานุกรม";
