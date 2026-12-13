@@ -6,7 +6,7 @@
 //   after that". Files are NOT all pre-downloaded on install (that would mean a
 //   ~330MB download the moment the app is installed); they're cached one by one
 //   as the person actually plays them.
-var CACHE_VERSION = "v1";
+var CACHE_VERSION = "v2";
 var SHELL_CACHE = "thaihokkien-shell-" + CACHE_VERSION;
 var AUDIO_CACHE = "thaihokkien-audio-" + CACHE_VERSION;
 
@@ -19,7 +19,9 @@ var SHELL_ASSETS = [
   "./thaihokkien-data.wasm",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-180.png"
+  "./icons/icon-180.png",
+  "./icons/icon-maskable-192.png",
+  "./icons/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", function (event) {
